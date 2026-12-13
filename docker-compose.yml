@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: status_agent
+      POSTGRES_USER: status_agent
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-status_agent}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U status_agent -d status_agent"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/status_agent
+      DATABASE_USER: status_agent
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-status_agent}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-change-this-secret-to-at-least-32-characters}
+      DEMO_MODE: ${DEMO_MODE:-true}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      TEAMS_TRANSPORT: ${TEAMS_TRANSPORT:-simulator}
+      TEAMS_BOT_ID: ${TEAMS_BOT_ID:-}
+      TEAMS_BOT_SECRET: ${TEAMS_BOT_SECRET:-}
+      MICROSOFT_TENANT_ID: ${MICROSOFT_TENANT_ID:-}
+      TEAMS_BOT_AUTH_TENANT: ${TEAMS_BOT_AUTH_TENANT:-}
+      TEAMS_CHANNEL_TEAM_ID: ${TEAMS_CHANNEL_TEAM_ID:-}
+      TEAMS_CHANNEL_ID: ${TEAMS_CHANNEL_ID:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+volumes:
+  postgres_data:

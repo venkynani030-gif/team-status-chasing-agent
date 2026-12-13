@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1180" viewBox="0 0 1920 1180" role="img" aria-labelledby="title description">
+  <title id="title">Teams Status-Chasing Agent Architecture</title>
+  <desc id="description">Architecture diagram showing the React web client, Spring Boot application, PostgreSQL, scheduled status chasing, reply parsing, the local simulator, and secure two-way Bot Framework integration with account linking and adaptive card replies.</desc>
+  <defs>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#172554"/>
+      <stop offset="1" stop-color="#312e81"/>
+    </linearGradient>
+    <linearGradient id="clientTint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eff6ff"/>
+      <stop offset="1" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="appTint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5f3ff"/>
+      <stop offset="1" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="dbTint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ecfeff"/>
+      <stop offset="1" stop-color="#f0fdfa"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#0f172a" flood-opacity=".10"/>
+    </filter>
+    <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowViolet" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrowTeal" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#0f766e"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; }
+      .zone-title { font-size: 19px; font-weight: 700; letter-spacing: 1.4px; fill: #334155; }
+      .card-title { font-size: 20px; font-weight: 700; fill: #172554; }
+      .card-copy { font-size: 16px; fill: #475569; }
+      .small-label { font-size: 14px; font-weight: 700; letter-spacing: .9px; }
+      .loop-title { font-size: 19px; font-weight: 700; fill: #172554; }
+      .loop-copy { font-size: 15px; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect width="1920" height="1180" fill="#f3f6fb"/>
+  <circle cx="1800" cy="70" r="180" fill="#dbeafe" opacity=".34"/>
+  <circle cx="80" cy="720" r="150" fill="#ede9fe" opacity=".27"/>
+
+  <rect x="60" y="42" width="1800" height="132" rx="26" fill="url(#header)" filter="url(#shadow)"/>
+  <text x="100" y="92" fill="#c7d2fe" font-size="15" font-weight="700" letter-spacing="2">SYSTEM ARCHITECTURE  /  HACKATHON BUILD</text>
+  <text x="100" y="137" fill="#ffffff" font-size="38" font-weight="750">Teams Status-Chasing Agent</text>
+  <text x="1820" y="94" fill="#ffffff" font-size="14" font-weight="700" text-anchor="end">WORKING DEMO</text>
+  <rect x="1618" y="109" width="202" height="34" rx="17" fill="#fef3c7" opacity=".98"/>
+  <circle cx="1640" cy="126" r="5" fill="#d97706"/>
+  <text x="1654" y="131" fill="#92400e" font-size="13" font-weight="700">SIMULATOR TRANSPORT</text>
+
+  <rect x="60" y="210" width="390" height="535" rx="22" fill="url(#clientTint)" stroke="#bfdbfe" stroke-width="2"/>
+  <rect x="485" y="210" width="950" height="535" rx="22" fill="url(#appTint)" stroke="#ddd6fe" stroke-width="2"/>
+  <rect x="1470" y="210" width="390" height="535" rx="22" fill="url(#dbTint)" stroke="#99f6e4" stroke-width="2"/>
+
+  <text x="90" y="252" class="zone-title">PEOPLE + WEB CLIENT</text>
+  <text x="515" y="252" class="zone-title">APPLICATION LAYER · SPRING BOOT / JAVA 21</text>
+  <text x="1500" y="252" class="zone-title">PERSISTENT DATA</text>
+
+  <g filter="url(#shadow)">
+    <rect x="90" y="282" width="330" height="62" rx="14" fill="#ffffff" stroke="#dbeafe"/>
+    <rect x="90" y="358" width="330" height="62" rx="14" fill="#ffffff" stroke="#dbeafe"/>
+    <rect x="90" y="450" width="330" height="68" rx="14" fill="#ffffff" stroke="#bfdbfe"/>
+    <rect x="90" y="532" width="330" height="68" rx="14" fill="#ffffff" stroke="#bfdbfe"/>
+    <rect x="90" y="614" width="330" height="82" rx="14" fill="#ffffff" stroke="#bfdbfe"/>
+  </g>
+  <circle cx="119" cy="313" r="12" fill="#2563eb"/>
+  <text x="144" y="309" class="card-title">Lead / Admin</text>
+  <text x="144" y="330" class="card-copy">Assign, import, monitor</text>
+  <circle cx="119" cy="389" r="12" fill="#0f766e"/>
+  <text x="144" y="385" class="card-title">Employee</text>
+  <text x="144" y="406" class="card-copy">Update owned tasks</text>
+  <text x="114" y="478" class="card-title">Task dashboard</text>
+  <text x="114" y="500" class="card-copy">Tasks, status board, notifications</text>
+  <text x="114" y="560" class="card-title">Excel import</text>
+  <text x="114" y="582" class="card-copy">Preview, map, validate, refresh</text>
+  <text x="114" y="642" class="card-title">Teams chat / bot</text>
+  <text x="114" y="666" class="card-copy">Simulator and personal Teams chat</text>
+  <text x="114" y="687" fill="#64748b" font-size="13">React + TypeScript</text>
+
+  <g filter="url(#shadow)">
+    <rect x="520" y="282" width="420" height="124" rx="16" fill="#ffffff" stroke="#c4b5fd"/>
+    <rect x="980" y="282" width="420" height="124" rx="16" fill="#ffffff" stroke="#c4b5fd"/>
+    <rect x="520" y="450" width="420" height="132" rx="16" fill="#ffffff" stroke="#c4b5fd"/>
+    <rect x="980" y="450" width="420" height="132" rx="16" fill="#ffffff" stroke="#c4b5fd"/>
+    <rect x="520" y="624" width="420" height="86" rx="16" fill="#ffffff" stroke="#c4b5fd"/>
+    <rect x="980" y="624" width="420" height="86" rx="16" fill="#ffffff" stroke="#c4b5fd"/>
+  </g>
+  <rect x="520" y="282" width="8" height="124" rx="4" fill="#4f46e5"/>
+  <text x="550" y="317" class="card-title">REST API + JWT security</text>
+  <text x="550" y="346" class="card-copy">Role checks for manager, admin, employee</text>
+  <text x="550" y="374" class="card-copy">Tasks, comments, history, notifications</text>
+  <rect x="980" y="282" width="8" height="124" rx="4" fill="#2563eb"/>
+  <text x="1010" y="317" class="card-title">Excel ingestion</text>
+  <text x="1010" y="346" class="card-copy">Apache POI · column mapping · validation</text>
+  <text x="1010" y="374" class="card-copy">Task ID upsert prevents duplicate rows</text>
+  <rect x="520" y="450" width="8" height="132" rx="4" fill="#7c3aed"/>
+  <text x="550" y="486" class="card-title">Scheduled status agent</text>
+  <text x="550" y="515" class="card-copy">Server-side checks every 30 seconds</text>
+  <text x="550" y="543" class="card-copy">Groups open work by assignee</text>
+  <text x="550" y="567" fill="#6d28d9" font-size="14" font-weight="700">Priority policy + silence escalation</text>
+  <rect x="980" y="450" width="8" height="132" rx="4" fill="#0f766e"/>
+  <text x="1010" y="486" class="card-title">Reply understanding</text>
+  <text x="1010" y="515" class="card-copy">Extract status, blocker, owner and ETA</text>
+  <text x="1010" y="543" class="card-copy">Claude API when configured</text>
+  <text x="1010" y="567" fill="#0f766e" font-size="14" font-weight="700">Rules fallback keeps the demo working</text>
+  <rect x="520" y="624" width="8" height="86" rx="4" fill="#d97706"/>
+  <text x="550" y="658" class="card-title" font-size="18">Teams messaging adapters</text>
+  <text x="550" y="686" class="card-copy">Simulator default · Bot Framework opt-in</text>
+  <rect x="980" y="624" width="8" height="86" rx="4" fill="#0891b2"/>
+  <text x="1010" y="658" class="card-title" font-size="18">Live update stream</text>
+  <text x="1010" y="686" class="card-copy">SSE refreshes the open dashboard</text>
+
+  <g filter="url(#shadow)">
+    <rect x="1500" y="282" width="330" height="150" rx="18" fill="#ffffff" stroke="#99f6e4"/>
+  </g>
+  <ellipse cx="1665" cy="316" rx="44" ry="15" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+  <path d="M1621 316v31c0 8 20 15 44 15s44-7 44-15v-31" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+  <path d="M1621 332c0 8 20 15 44 15s44-7 44-15" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <text x="1665" y="389" class="card-title" text-anchor="middle">PostgreSQL</text>
+  <text x="1665" y="414" class="card-copy" text-anchor="middle">Flyway-managed schema</text>
+  <text x="1505" y="476" class="small-label" fill="#0f766e">SYSTEM OF RECORD</text>
+  <text x="1505" y="510" class="card-copy">Users and role assignments</text>
+  <text x="1505" y="540" class="card-copy">Tasks, priorities and due dates</text>
+  <text x="1505" y="570" class="card-copy">Pings and parsed status updates</text>
+  <text x="1505" y="600" class="card-copy">Comments and audit history</text>
+  <text x="1505" y="630" class="card-copy">Notifications and escalations</text>
+  <text x="1505" y="681" fill="#0f766e" font-size="14" font-weight="700">Durable across browser sessions</text>
+
+  <path d="M420 477 H486" stroke="#2563eb" stroke-width="3" fill="none" marker-end="url(#arrowBlue)"/>
+  <rect x="412" y="435" width="86" height="26" rx="13" fill="#dbeafe"/>
+  <text x="455" y="453" class="small-label" fill="#1d4ed8" text-anchor="middle">JWT + REST</text>
+  <path d="M486 690 H420" stroke="#0891b2" stroke-width="3" fill="none" marker-end="url(#arrowTeal)"/>
+  <rect x="418" y="700" width="78" height="25" rx="12" fill="#cffafe"/>
+  <text x="457" y="718" class="small-label" fill="#0e7490" text-anchor="middle">SSE</text>
+  <path d="M1402 352 H1470" stroke="#0f766e" stroke-width="3" fill="none" marker-end="url(#arrowTeal)"/>
+  <rect x="1396" y="315" width="83" height="25" rx="12" fill="#ccfbf1"/>
+  <text x="1437" y="333" class="small-label" fill="#0f766e" text-anchor="middle">SQL</text>
+  <path d="M1402 525 H1470" stroke="#0f766e" stroke-width="3" fill="none" marker-end="url(#arrowTeal)"/>
+  <path d="M730 582 V622" stroke="#7c3aed" stroke-width="3" fill="none" marker-end="url(#arrowViolet)"/>
+  <path d="M940 516 H978" stroke="#7c3aed" stroke-width="3" fill="none" marker-end="url(#arrowViolet)"/>
+  <path d="M1400 665 H1435 V432" stroke="#0891b2" stroke-width="2.5" stroke-dasharray="7 7" fill="none" marker-end="url(#arrowTeal)"/>
+
+  <rect x="60" y="790" width="1800" height="300" rx="24" fill="#ffffff" stroke="#dbe3ef" stroke-width="2" filter="url(#shadow)"/>
+  <text x="95" y="835" class="zone-title">THE CLOSED-LOOP WORKFLOW</text>
+  <text x="1820" y="835" fill="#64748b" font-size="15" text-anchor="end">Browser can close; the server-side scheduler continues</text>
+
+  <g>
+    <rect x="95" y="875" width="300" height="142" rx="18" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+    <rect x="445" y="875" width="300" height="142" rx="18" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="2"/>
+    <rect x="795" y="875" width="300" height="142" rx="18" fill="#ecfeff" stroke="#a5f3fc" stroke-width="2"/>
+    <rect x="1145" y="875" width="300" height="142" rx="18" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
+    <rect x="1495" y="875" width="300" height="142" rx="18" fill="#fff7ed" stroke="#fed7aa" stroke-width="2"/>
+  </g>
+  <circle cx="127" cy="909" r="17" fill="#2563eb"/><text x="127" y="915" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">1</text>
+  <text x="155" y="916" class="loop-title">Load the work</text>
+  <text x="120" y="954" class="loop-copy">Excel or task entry</text>
+  <text x="120" y="980" class="loop-copy">Validate and persist</text>
+  <circle cx="477" cy="909" r="17" fill="#7c3aed"/><text x="477" y="915" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">2</text>
+  <text x="505" y="916" class="loop-title">Select who is due</text>
+  <text x="470" y="954" class="loop-copy">Priority and due-date rules</text>
+  <text x="470" y="980" class="loop-copy">Group by assignee</text>
+  <circle cx="827" cy="909" r="17" fill="#0891b2"/><text x="827" y="915" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">3</text>
+  <text x="855" y="916" class="loop-title">Ask for updates</text>
+  <text x="820" y="954" class="loop-copy">One consolidated check-in</text>
+  <text x="820" y="980" class="loop-copy">Simulator or linked Teams chat</text>
+  <circle cx="1177" cy="909" r="17" fill="#0f766e"/><text x="1177" y="915" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">4</text>
+  <text x="1205" y="916" class="loop-title">Understand + save</text>
+  <text x="1170" y="954" class="loop-copy">Parse status, blocker and ETA</text>
+  <text x="1170" y="980" class="loop-copy">Update task and history</text>
+  <circle cx="1527" cy="909" r="17" fill="#d97706"/><text x="1527" y="915" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">5</text>
+  <text x="1555" y="916" class="loop-title">Show or escalate</text>
+  <text x="1520" y="954" class="loop-copy">Live status board refresh</text>
+  <text x="1520" y="980" class="loop-copy">Escalate silence to the lead</text>
+
+  <path d="M397 946 H438" stroke="#64748b" stroke-width="3" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M747 946 H788" stroke="#64748b" stroke-width="3" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M1097 946 H1138" stroke="#64748b" stroke-width="3" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M1447 946 H1488" stroke="#64748b" stroke-width="3" fill="none" marker-end="url(#arrowBlue)"/>
+
+  <rect x="95" y="1037" width="10" height="10" rx="5" fill="#0f766e"/>
+  <text x="117" y="1047" fill="#475569" font-size="15">Implemented: simulator + secure Teams linking, cards, verified replies, escalation and live refresh</text>
+  <rect x="1120" y="1037" width="10" height="10" rx="5" fill="#d97706"/>
+  <text x="1142" y="1047" fill="#475569" font-size="15">Tenant setup: credentials, public HTTPS endpoint and personal app install</text>
+</svg>
